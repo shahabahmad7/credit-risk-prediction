@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credit Risk Check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Credit Risk Check</h1>
+    <p>Fill in the 11 details to estimate the chance of default.</p>
+    <span id="apiStatus" class="status">Checking API...</span>
+  </header>
+
+  <main>
+    <form id="riskForm" novalidate>
+      <div class="grid">
+        <label class="field">Age
+          <input type="number" name="person_age" min="18" max="100" step="1" placeholder="30" required>
+          <small class="hint">18 to 100</small><small class="error"></small>
+        </label>
+        <label class="field">Yearly income
+          <input type="number" name="person_income" min="1" step="any" placeholder="55000" required>
+          <small class="hint">More than 0</small><small class="error"></small>
+        </label>
+        <label class="field">Home ownership
+          <select name="person_home_ownership" required>
+            <option value="">Choose one</option>
+            <option value="RENT">Rent</option>
+            <option value="OWN">Own</option>
+            <option value="MORTGAGE">Mortgage</option>
+            <option value="OTHER">Other</option>
+          </select>
+          <small class="hint">Current housing status</small><small class="error"></small>
+        </label>
+        <label class="field">Years employed
+          <input type="number" name="person_emp_length" min="0" max="60" step="any" placeholder="5" required>
+          <small class="hint">0 to 60</small><small class="error"></small>
+        </label>
+        <label class="field">Loan purpose
+          <select name="loan_intent" required>
+            <option value="">Choose one</option>
+            <option value="PERSONAL">Personal</option>
+            <option value="EDUCATION">Education</option>
+            <option value="MEDICAL">Medical</option>
+            <option value="VENTURE">Business venture</option>
+            <option value="HOMEIMPROVEMENT">Home improvement</option>
+            <option value="DEBTCONSOLIDATION">Debt consolidation</option>
+          </select>
+          <small class="hint">What the loan is for</small><small class="error"></small>
+        </label>
+        <label class="field">Loan grade
+          <select name="loan_grade" required>
+            <option value="">Choose one</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="E">E</option>
+            <option value="F">F</option>
+            <option value="G">G</option>
+          </select>
+          <small class="hint">A to G</small><small class="error"></small>
+        </label>
+        <label class="field">Loan amount
+          <input type="number" name="loan_amnt" min="1" step="any" placeholder="10000" required>
+          <small class="hint">More than 0</small><small class="error"></small>
+        </label>
+        <label class="field">Interest rate (%)
+          <input type="number" name="loan_int_rate" min="0.01" step="any" placeholder="11.5" required>
+          <small class="hint">More than 0</small><small class="error"></small>
+        </label>
+        <label class="field">Loan percent income
+          <input type="text" name="loan_percent_income" placeholder="0.00" readonly>
+          <small class="hint">Filled in for you: amount ÷ income</small><small class="error"></small>
+        </label>
+        <label class="field">Default on file
+          <select name="cb_person_default_on_file" required>
+            <option value="">Choose one</option>
+            <option value="N">No</option>
+            <option value="Y">Yes</option>
+          </select>
+          <small class="hint">Has defaulted before</small><small class="error"></small>
+        </label>
+        <label class="field">Credit history (years)
+          <input type="number" name="cb_person_cred_hist_length" min="0" step="any" placeholder="6" required>
+          <small class="hint">At most your age minus 16</small><small class="error"></small>
+        </label>
+        <div class="actions">
+          <button type="submit" id="submitBtn">Check risk</button>
+          <div>
+            <button type="button" id="sampleBtn" class="secondary">Fill sample data</button>
+            <button type="reset" class="secondary">Clear</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <aside id="result" aria-live="polite">
+      <svg viewBox="0 0 220 130" class="gauge" aria-hidden="true">
+        <path class="track" d="M 20 110 A 90 90 0 0 1 200 110" pathLength="100"/>
+        <path id="gaugeFill" class="fill" d="M 20 110 A 90 90 0 0 1 200 110" pathLength="100"/>
+        <line id="thresholdMark" x1="14" y1="110" x2="38" y2="110"/>
+        <g id="needle"><line x1="110" y1="110" x2="46" y2="110"/></g>
+        <circle cx="110" cy="110" r="7"/>
+      </svg>
+      <div class="readout">
+      <h2>Result</h2>
+      <div id="probability">--</div>
+      <p id="verdict">No check run yet.</p>
+      <p id="detail">Fill in the form and press "Check risk".</p>
+      <ul id="factors"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
