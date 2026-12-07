@@ -98,12 +98,6 @@ uvicorn app.main:app --reload
 
 Open http://127.0.0.1:8000 for the app, or http://127.0.0.1:8000/docs for the API docs.
 
-## Tests
-
-```bash
-python -m pytest
-```
-
 ## Next steps
 
 - Add Docker support
