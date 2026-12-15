@@ -11,7 +11,6 @@ class UserInput(BaseModel):
     loan_grade : Annotated[Literal['A', 'B', 'C', 'D', 'E', 'F', 'G'], Field(description = "Loan Grade")]
     loan_amnt : Annotated[float, Field(gt=0, description = "Loan Amount")]
     loan_int_rate : Annotated[float, Field(gt=0, description = "Loan Interest Rate")]
-    loan_percent_income : Annotated[float, Field(ge=0, le=1, description = "Loan Percent Income" )]
     cb_person_default_on_file : Annotated[Literal['Y', 'N'], Field(description = "Default on File")]
     cb_person_cred_hist_length : Annotated[float, Field(ge=0, description =  "Credit History Length in Years")]
 
@@ -31,4 +30,7 @@ class UserInput(BaseModel):
 
         if self.cb_person_cred_hist_length > (self.person_age - 16):
             raise ValueError(f"Credit history length {self. cb_person_cred_hist_length} cannot exceeds adult years {self.person_age}")
+
+        if self.loan_amnt > self.person_income:
+            raise ValueError("Loan amount cannot be more than income")    
         return self

@@ -48,6 +48,7 @@ def get_factors(input_df: pd.DataFrame) -> list:
 
 def predict_credit_risk(data: UserInput) -> dict:
     input_df = pd.DataFrame([data.model_dump()])
+    input_df["loan_percent_income"] = (input_df["loan_amnt"] / input_df["person_income"]).round(2)
 
     probability = float(ml_model["model"].predict_proba(input_df)[:, 1][0])
     threshold = float(ml_model["threshold"])
