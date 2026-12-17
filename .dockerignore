@@ -1,0 +1,12 @@
+__pycache__
+**/__pycache__
+*.pyc
+.git
+.gitignore
+myenv
+venv
+.venv
+.env
+README.md
+data
+notebooks
