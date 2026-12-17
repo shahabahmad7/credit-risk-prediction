@@ -2,6 +2,15 @@
  
 A web app that estimates how likely a borrower is to default on a loan. It uses a calibrated XGBoost model, served through FastAPI, with a front end built in HTML, CSS and JavaScript. It runs in Docker.
  
+## Demo
+ 
+<p>
+  <img src="images/high-risk.png" alt="App showing a high default risk result with the top reasons" width="380">
+  <img src="images/low-risk.png" alt="App showing a low default risk result with the top reasons" width="380">
+</p>
+ 
+Left: a borrower the model flags as high risk. Right: a borrower it marks as low risk. Each result shows the chance of default, the decision threshold on the gauge, and the top five reasons.
+ 
 ## Features
  
 - Predicts default probability and labels the applicant as high or low risk
